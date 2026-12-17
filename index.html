@@ -2406,7 +2406,44 @@
       color: #fff;
     }
     @media (max-width: 680px) {
-      .sound-pill { display: none; }
+      .sound-pill {
+        display: inline-flex;
+        padding: 6px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+      }
+      .sound-pill #soundLabel {
+        display: none;
+      }
+      .nav-shell {
+        padding: 8px 10px 8px 12px;
+        gap: 6px;
+      }
+      .brand {
+        font-size: 1.32rem;
+        gap: 6px;
+      }
+      .brand svg {
+        width: 22px;
+        height: 22px;
+      }
+      .nav-actions {
+        gap: 5px;
+      }
+      .util-pill,
+      .mood-cycle-mobile,
+      .fav-chip {
+        padding: 5px 8px;
+        font-size: 11px;
+      }
+      .fav-chip {
+        gap: 4px;
+      }
+      .menu-toggle {
+        width: 34px;
+        height: 34px;
+      }
     }
     .stir-hint {
       font-size: 11.5px;
@@ -2415,6 +2452,205 @@
       margin-top: 6px;
       z-index: 3;
       opacity: 0.9;
+    }
+
+
+    /* === GUESTBOOK / REVIEW CHAT SECTION === */
+    .chat-section {
+      padding: 88px 0 108px;
+      background: rgba(237, 229, 214, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    html[data-mood="sunset"] .chat-section {
+      background: rgba(234, 216, 198, 0.7);
+    }
+    html[data-mood="night"] .chat-section {
+      background: rgba(20, 28, 32, 0.68);
+    }
+
+    .chat-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 30px;
+      margin-top: 40px;
+      align-items: start;
+    }
+
+    .chat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .rating-summary {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .rating-score {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .rating-stars {
+      color: #d48c46;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    .star-picker {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .star-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .star-btn.on {
+      background: rgba(201, 138, 91, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .star-btn:hover { transform: translateY(-1px); }
+
+    .chat-textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.55;
+      outline: none;
+    }
+    .chat-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .chat-note {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .chat-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .chat-msg {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 26px -20px rgba(0, 0, 0, 0.22);
+      animation: cardPopIn 0.4s var(--ease-out);
+    }
+
+    .chat-msg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .chat-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .chat-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .chat-author {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .chat-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .chat-text {
+      margin: 0;
+      font-size: 14.2px;
+      line-height: 1.62;
+      color: var(--ink-soft);
+    }
+    .chat-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .chat-like-btn,
+    .chat-del-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+    .chat-like-btn.liked {
+      border-color: var(--accent);
+      background: rgba(164, 91, 56, 0.12);
+      color: var(--accent);
+    }
+    .chat-del-btn:hover {
+      border-color: #b54b4b;
+      color: #b54b4b;
+    }
+
+    @media (max-width: 900px) {
+      .chat-shell {
+        grid-template-columns: 1fr;
+      }
+      .chat-feed {
+        max-height: none;
+      }
     }
 
   </style>
@@ -2503,11 +2739,21 @@
           <a href="#cau-chuyen" class="drawer-link">Câu chuyện</a>
           <a href="#thuc-don" class="drawer-link">Thực đơn</a>
           <a href="#khong-gian" class="drawer-link">Không gian</a>
+          <a href="#danh-gia" class="drawer-link">Đánh giá</a>
           <a href="#ghe-quan" class="drawer-link">Ghé quán</a>
         </div>
       </div>
 
       <div>
+        <div style="margin-bottom: 18px;">
+          <button type="button" class="filter-btn" id="drawerSoundBtn" style="width:100%; display:flex; align-items:center; justify-content:center; gap:8px; border:1px solid var(--line); padding:11px 16px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            </svg>
+            <span id="drawerSoundLabel">Bật âm thanh chill sông Hương</span>
+          </button>
+        </div>
         <div class="eyebrow" style="margin-bottom: 12px;">Ánh sáng sông Hương</div>
         <div style="display:flex; gap:8px;">
           <button type="button" class="filter-btn mood-btn-mobile is-active" data-mood-target="dawn">Sáng</button>
@@ -2899,6 +3145,75 @@
             <div class="postcard-author">Clara &amp; Tom</div>
             <div class="postcard-meta">Khách du lịch từ Lyon, Pháp</div>
           </article>
+        </div>
+      </div>
+    </section>
+    <!-- =====================================================================
+         GUESTBOOK CHAT & REVIEWS SECTION
+         ===================================================================== -->
+    <section class="chat-section" id="danh-gia" aria-label="Khu trò chuyện và đánh giá Mây Coffee">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Góc trò chuyện &amp; đánh giá</span>
+          <h2 class="section-title">Để lại đôi lời sau khi <em>ghé thăm Mây</em></h2>
+          <p class="section-lead">Chấm sao, góp ý giao diện hoặc nhắn một câu cảm nhận về ly cà phê muối bên sông Hương.</p>
+        </div>
+
+        <div class="chat-shell reveal">
+          <div class="chat-card">
+            <div class="rating-summary">
+              <div class="rating-score" id="avgRating">5.0</div>
+              <div>
+                <div class="rating-stars" id="avgStars">★★★★★</div>
+                <div style="font-size:12.5px; color:var(--muted); margin-top:2px;"><span id="msgCount">3</span> đánh giá &amp; trò chuyện</div>
+              </div>
+            </div>
+
+            <form class="form-grid" id="chatForm" style="margin-top:0;">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="chatName">Tên của bạn</label>
+                  <input id="chatName" type="text" maxlength="40" placeholder="Ví dụ: Khoa, Linh..." required />
+                </div>
+                <div class="field">
+                  <label for="chatMood">Khung giờ ghé</label>
+                  <select id="chatMood">
+                    <option value="Sáng mai">Sáng mai</option>
+                    <option value="Chiều tà">Chiều tà</option>
+                    <option value="Đêm Huế">Đêm Huế</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Đánh giá của bạn</label>
+                <div class="star-picker" id="starPicker" role="group" aria-label="Chọn số sao đánh giá">
+                  <button type="button" class="star-btn on" data-star="1">★</button>
+                  <button type="button" class="star-btn on" data-star="2">★</button>
+                  <button type="button" class="star-btn on" data-star="3">★</button>
+                  <button type="button" class="star-btn on" data-star="4">★</button>
+                  <button type="button" class="star-btn on" data-star="5">★</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="chatInput">Lời nhắn / góp ý</label>
+                <textarea id="chatInput" class="chat-textarea" maxlength="320" placeholder="Bạn thấy hiệu ứng sông Hương, âm thanh chill và ly cà phê muối thế nào?" required></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary" style="width:100%; justify-content:center; background:var(--lacquer); color:var(--lacquer-ink);">
+                Gửi đánh giá vào sổ
+              </button>
+            </form>
+
+            <p class="chat-note">
+              Lưu ý: trên GitHub Pages (web tĩnh), tin nhắn được lưu ngay trên trình duyệt của bạn (<code>localStorage</code>). Nếu cần chat đồng bộ thời gian thực giữa nhiều điện thoại khác nhau, có thể gắn thêm Firebase miễn phí.
+            </p>
+          </div>
+
+          <div class="chat-feed" id="chatFeed" aria-live="polite">
+            <!-- Rendered by JS -->
+          </div>
         </div>
       </div>
     </section>
@@ -4638,6 +4953,206 @@
           if (soundOn) playIceClink();
         });
       }
+
+      // Sync mobile drawer sound button with main soundToggle
+      const drawerSoundBtn = document.getElementById("drawerSoundBtn");
+      const drawerSoundLabel = document.getElementById("drawerSoundLabel");
+      if (drawerSoundBtn && soundBtn) {
+        drawerSoundBtn.addEventListener("click", () => {
+          soundBtn.click();
+          if (drawerSoundLabel) {
+            drawerSoundLabel.textContent = soundOn
+              ? "Đang phát chill sông — Bấm để tắt"
+              : "Bật âm thanh chill sông Hương";
+          }
+        });
+        soundBtn.addEventListener("click", () => {
+          setTimeout(() => {
+            if (drawerSoundLabel) {
+              drawerSoundLabel.textContent = soundOn
+                ? "Đang phát chill sông — Bấm để tắt"
+                : "Bật âm thanh chill sông Hương";
+            }
+          }, 0);
+        });
+      }
+
+      /* ===================================================================
+         E. INTERACTIVE GUESTBOOK CHAT & REVIEWS (PERSISTED IN LOCALSTORAGE)
+         =================================================================== */
+      const CHAT_KEY = "may_coffee_chat_v1";
+      const DEFAULT_MESSAGES = [
+        {
+          id: "seed-1",
+          name: "Minh Anh",
+          mood: "Sáng mai",
+          stars: 5,
+          text: "Sáng mở web bật âm thanh chill sông nghe rất thư thái. Hiệu ứng cầu Trường Tiền phản chiếu xuống mặt nước trông dịu mắt cực kỳ!",
+          likes: 4,
+          liked: false,
+          mine: false,
+          time: "Mẫu mở đầu"
+        },
+        {
+          id: "seed-2",
+          name: "Đức Huy",
+          mood: "Chiều tà",
+          stars: 5,
+          text: "Thích nhất phần kéo khuấy kem muối trực tiếp trên ly, 4 viên đá pha lê trôi tự nhiên hơn hẳn bản cũ.",
+          likes: 3,
+          liked: false,
+          mine: false,
+          time: "Mẫu mở đầu"
+        },
+        {
+          id: "seed-3",
+          name: "Clara & Tom",
+          mood: "Đêm Huế",
+          stars: 5,
+          text: "Switching to night mood transforms the Perfume River reflections instantly. Lovely tiny café landing page!",
+          likes: 2,
+          liked: false,
+          mine: false,
+          time: "Mẫu mở đầu"
+        }
+      ];
+
+      let chatMessages = [];
+      try {
+        const raw = localStorage.getItem(CHAT_KEY);
+        chatMessages = raw ? JSON.parse(raw) : DEFAULT_MESSAGES.slice();
+        if (!Array.isArray(chatMessages) || !chatMessages.length) chatMessages = DEFAULT_MESSAGES.slice();
+      } catch (_) {
+        chatMessages = DEFAULT_MESSAGES.slice();
+      }
+
+      function saveChat() {
+        try {
+          localStorage.setItem(CHAT_KEY, JSON.stringify(chatMessages));
+        } catch (_) {}
+      }
+
+      function escHTML(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      let selectedStars = 5;
+      const starBtns = document.querySelectorAll("#starPicker .star-btn");
+      starBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedStars = Number(btn.dataset.star);
+          starBtns.forEach((b) => b.classList.toggle("on", Number(b.dataset.star) <= selectedStars));
+        });
+      });
+
+      const chatFeed = document.getElementById("chatFeed");
+      const avgRatingEl = document.getElementById("avgRating");
+      const avgStarsEl = document.getElementById("avgStars");
+      const msgCountEl = document.getElementById("msgCount");
+
+      function renderChat() {
+        if (!chatFeed) return;
+        const count = chatMessages.length;
+        const avg = count ? (chatMessages.reduce((s, m) => s + (Number(m.stars) || 5), 0) / count) : 5;
+        if (avgRatingEl) avgRatingEl.textContent = avg.toFixed(1);
+        if (avgStarsEl) avgStarsEl.textContent = "★".repeat(Math.round(avg)) + "☆".repeat(Math.max(0, 5 - Math.round(avg)));
+        if (msgCountEl) msgCountEl.textContent = String(count);
+
+        chatFeed.innerHTML = chatMessages.map((m) => {
+          const initial = (m.name || "M").trim().charAt(0).toUpperCase();
+          const starsTxt = "★".repeat(Math.max(1, Math.min(5, Number(m.stars) || 5)));
+          return `
+            <article class="chat-msg" data-msg-id="${escHTML(m.id)}">
+              <div class="chat-msg-head">
+                <div class="chat-author-wrap">
+                  <div class="chat-avatar">${escHTML(initial)}</div>
+                  <div>
+                    <div class="chat-author">${escHTML(m.name)}</div>
+                    <div class="chat-meta">${escHTML(m.mood)} · ${escHTML(m.time)}</div>
+                  </div>
+                </div>
+                <div style="color:#d48c46; font-size:13px; letter-spacing:1px;">${starsTxt}</div>
+              </div>
+              <p class="chat-text">${escHTML(m.text)}</p>
+              <div class="chat-actions">
+                <button type="button" class="chat-like-btn ${m.liked ? "liked" : ""}" data-like-id="${escHTML(m.id)}">
+                  ♥ <span>${Number(m.likes) || 0}</span>
+                </button>
+                ${m.mine ? `<button type="button" class="chat-del-btn" data-del-id="${escHTML(m.id)}">Xóa</button>` : ""}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      if (chatFeed) {
+        chatFeed.addEventListener("click", (e) => {
+          const likeBtn = e.target.closest("[data-like-id]");
+          if (likeBtn) {
+            const id = likeBtn.dataset.likeId;
+            const msg = chatMessages.find((x) => x.id === id);
+            if (msg) {
+              msg.liked = !msg.liked;
+              msg.likes = Math.max(0, (Number(msg.likes) || 0) + (msg.liked ? 1 : -1));
+              saveChat();
+              renderChat();
+            }
+            return;
+          }
+          const delBtn = e.target.closest("[data-del-id]");
+          if (delBtn) {
+            const id = delBtn.dataset.delId;
+            chatMessages = chatMessages.filter((x) => x.id !== id);
+            saveChat();
+            renderChat();
+          }
+        });
+      }
+
+      const chatForm = document.getElementById("chatForm");
+      if (chatForm) {
+        chatForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("chatName").value.trim();
+          const mood = document.getElementById("chatMood").value;
+          const text = document.getElementById("chatInput").value.trim();
+          if (!name || !text) return;
+
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, "0");
+          const mm = String(now.getMinutes()).padStart(2, "0");
+          const dd = String(now.getDate()).padStart(2, "0");
+          const mo = String(now.getMonth() + 1).padStart(2, "0");
+
+          chatMessages.unshift({
+            id: "u-" + Date.now(),
+            name,
+            mood,
+            stars: selectedStars,
+            text,
+            likes: 0,
+            liked: false,
+            mine: true,
+            time: `${hh}:${mm} · ${dd}/${mo}`
+          });
+          saveChat();
+          renderChat();
+          document.getElementById("chatInput").value = "";
+          if (soundOn) playGentleChime();
+          const toastEl = document.getElementById("toast");
+          if (toastEl) {
+            toastEl.textContent = "Đã gửi đánh giá vào sổ tay Mây!";
+            toastEl.classList.add("show");
+            setTimeout(() => toastEl.classList.remove("show"), 2600);
+          }
+        });
+      }
+
+      renderChat();
     })();
   </script>
 
